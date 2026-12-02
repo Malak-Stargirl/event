@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEONVERSE | Future of Code</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --purple: #a855f7;
+    --blue: #38bdf8;
+    --pink: #fb7185;
+    --green: #4ade80;
+    --orange: #fb923c;
+    --dark: #090b19;
+    --card: #15182b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(9,11,25,0.95);
+    border-bottom: 1px solid #292d4b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    color: white;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #c5c6d8;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 90px 8%;
+    background:
+        radial-gradient(circle at 80% 30%, #57218a55, transparent 35%),
+        radial-gradient(circle at 10% 90%, #07598544, transparent 35%);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.label {
+    display: inline-block;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1, h2 {
+    font-family: 'Orbitron', sans-serif;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.gradient {
+    background: linear-gradient(90deg,
+        var(--purple), var(--blue), var(--pink));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #b7bad0;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(90deg, #9333ea, #2563eb);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #a855f788;
+}
+
+.hero-visual {
+    width: 43%;
+    min-width: 270px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-visual img {
+    width: 100%;
+    border-radius: 25px;
+    border: 2px solid #a855f7;
+    box-shadow: 0 0 35px #a855f744;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: #9ca3bd;
+}
+
+.missions {
+    background: #0d1020;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.mission {
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #303550;
+    transition: 0.3s;
+}
+
+.mission:hover {
+    transform: translateY(-10px);
+    border-color: var(--blue);
+    box-shadow: 0 0 25px #38bdf833;
+}
+
+.mission .emoji {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.mission h3 {
+    margin-bottom: 12px;
+}
+
+.mission p {
+    color: #a7abc0;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.purple-text { color: var(--purple); }
+.blue-text { color: var(--blue); }
+.pink-text { color: var(--pink); }
+.green-text { color: var(--green); }
+.orange-text { color: var(--orange); }
+
+.countdown-section {
+    text-align: center;
+    background: linear-gradient(120deg, #30105b, #102c62, #35113f);
+}
+
+.countdown-section h2 {
+    margin-bottom: 15px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.time-box {
+    min-width: 100px;
+    padding: 25px 20px;
+    background: #ffffff14;
+    border: 1px solid #ffffff44;
+    border-radius: 12px;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 35px;
+    color: var(--blue);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.time-box span {
+    font-size: 12px;
+    color: #d7d9ef;
+}
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    margin-bottom: 15px;
+    background: var(--card);
+    border-left: 4px solid var(--purple);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.timeline-item:hover {
+    background: #222644;
+    transform: translateX(8px);
+}
+
+.timeline-item strong {
+    min-width: 100px;
+    color: var(--blue);
+}
+
+.timeline-item p {
+    color: #c5c6d8;
+}
+
+.registration {
+    background:
+        radial-gradient(circle at 90% 10%, #57218a55, transparent 35%),
+        #0d1020;
+}
+
+.form-container {
+    max-width: 650px;
+    margin: auto;
+    background: var(--card);
+    padding: 40px;
+    border: 1px solid #47436c;
+    border-radius: 18px;
+    box-shadow: 0 0 35px #a855f722;
+}
+
+.form-container h3 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 12px;
+    color: var(--pink);
+}
+
+.form-container p {
+    color: #a7abc0;
+    margin-bottom: 25px;
+}
+
+form {
+    display: grid;
+    gap: 18px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    background: #090b19;
+    border: 1px solid #454968;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 10px #a855f755;
+}
+
+select option {
+    background: #15182b;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    background: linear-gradient(90deg, #9333ea, #ec4899, #2563eb);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px #ec489966;
+}
+
+#success {
+    display: none;
+    text-align: center;
+    color: var(--green);
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #070914;
+    color: #999bb5;
+    border-top: 1px solid #292d4b;
+}
+
+footer strong {
+    color: var(--purple);
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 480px) {
+    .form-container {
+        padding: 22px;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEON<span>VERSE.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#missions">Missions</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#registration">Register</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="label">✦ NATIONAL EVENT • MOROCCO 2026</div>
+
+        <h1>
+            ENTER THE<br>
+            <span class="gradient">FUTURE OF</span><br>
+            CODE.
+        </h1>
+
+        <p>
+            Welcome to NEONVERSE, a national programming
+            competition where creativity meets technology.
+            Discover your potential, solve exciting challenges
+            and create something extraordinary!
+        </p>
+
+        <a href="#registration" class="btn">START YOUR JOURNEY ↗</a>
+
+    </div>
+
+    <div class="hero-visual">
+        <img
+        src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
+        alt="Technology and computer circuit">
+    </div>
+
+</section>
+
+<!-- MISSIONS -->
+
+<section class="missions" id="missions">
+
+    <div class="section-heading">
+        <p class="purple-text">YOUR ADVENTURE STARTS HERE</p>
+        <h2>CHOOSE YOUR <span class="gradient">MISSION</span></h2>
+        <p>Three challenges. One incredible experience.</p>
+    </div>
+
+    <div class="mission-grid">
+
+        <div class="mission">
+            <div class="emoji">💻</div>
+            <h3 class="purple-text">MISSION 01</h3>
+            <h3>Code Master</h3>
+            <p>
+                Test your programming knowledge and solve
+                interesting coding problems.
+            </p>
+        </div>
+
+        <div class="mission">
+            <div class="emoji">🚀</div>
+            <h3 class="blue-text">MISSION 02</h3>
+            <h3>Innovation Lab</h3>
+            <p>
+                Use your imagination to create an innovative
+                digital project.
+            </p>
+        </div>
+
+        <div class="mission">
+            <div class="emoji">🧠</div>
+            <h3 class="pink-text">MISSION 03</h3>
+            <h3>Logic Challenge</h3>
+            <p>
+                Solve logical puzzles and demonstrate your
+                problem-solving skills.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="countdown-section">
+
+    <h2>THE FUTURE IS <span class="green-text">COMING.</span></h2>
+
+    <p>Get ready for the NEONVERSE experience!</p>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <strong id="days">00</strong>
+            <span>DAYS</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="hours">00</strong>
+            <span>HOURS</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="minutes">00</strong>
+            <span>MINUTES</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="seconds">00</strong>
+            <span>SECONDS</span>
+        </div>
+
+    </div>
+
+    <p id="countdown-message" style="margin-top:25px;color:#d7d9ef;">
+        Event date: December 20, 2026 (sample date)
+    </p>
+
+</section>
+
+<!-- SCHEDULE -->
+
+<section id="schedule">
+
+    <div class="section-heading">
+        <p class="blue-text">PLAN YOUR EXPERIENCE</p>
+        <h2>EVENT <span class="gradient">TIMELINE</span></h2>
+        <p>Every moment is part of the adventure.</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <strong>09:00 AM</strong>
+            <p>🎟️ Welcome and participant check-in</p>
+        </div>
+
+        <div class="timeline-item">
+            <strong>10:00 AM</strong>
+            <p>🎤 Opening ceremony</p>
+        </div>
+
+        <div class="timeline-item">
+            <strong>11:00 AM</strong>
+            <p>💻 Programming competition begins</p>
+        </div>
+
+        <div class="timeline-item">
+            <strong>01:00 PM</strong>
+            <p>🍕 Lunch and networking break</p>
+        </div>
+
+        <div class="timeline-item">
+            <strong>02:00 PM</strong>
+            <p>🚀 Project presentations</p>
+        </div>
+
+        <div class="timeline-item">
+            <strong>04:00 PM</strong>
+            <p>🏆 Awards and closing ceremony</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REGISTRATION -->
+
+<section class="registration" id="registration">
+
+    <div class="section-heading">
+        <p class="pink-text">YOUR TIME TO SHINE</p>
+        <h2>JOIN THE <span class="gradient">UNIVERSE</span></h2>
+        <p>Register and become part of the future of technology.</p>
+    </div>
+
+    <div class="form-container">
+
+        <h3>CREATE YOUR PROFILE ✦</h3>
+
+        <p>Fill in your information to join the competition.</p>
+
+        <form id="registerForm">
+
+            <input type="text"
+                   placeholder="Full Name"
+                   required>
+
+            <input type="email"
+                   placeholder="Email Address"
+                   required>
+
+            <input type="text"
+                   placeholder="City / Region"
+                   required>
+
+            <input type="text"
+                   placeholder="School Name">
+
+            <select required>
+                <option value="">Choose your programming level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+            <select required>
+                <option value="">Choose your mission</option>
+                <option>Code Master</option>
+                <option>Innovation Lab</option>
+                <option>Logic Challenge</option>
+            </select>
+
+            <textarea placeholder="Tell us about your ideas and experience..."></textarea>
+
+            <button type="submit">
+                SUBMIT REGISTRATION ✦
+            </button>
+
+        </form>
+
+        <div id="success">
+            ✨ REGISTRATION RECEIVED!<br>
+            Welcome to NEONVERSE. Your journey begins here!
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <strong>NEONVERSE.</strong>
+
+    <p>National Programming Competition • Morocco 2026</p>
+
+    <p style="margin-top:10px;">DREAM BIG. THINK SMART. CODE THE FUTURE.</p>
+
+</footer>
+
+<script>
+
+// COUNTDOWN
+// Sample event date: December 20, 2026
+
+const eventDate = new Date("December 20, 2026 09:00:00").getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("countdown-message").textContent =
+            "The event has started or the sample date has passed!";
+        return;
+    }
+
+    document.getElementById("days").textContent =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").textContent =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").textContent =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").textContent =
+        Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// REGISTRATION MESSAGE
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("success").style.display = "block";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
